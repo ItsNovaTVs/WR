@@ -37,22 +37,43 @@ html, body {
 
 /* Main Content Layout */
 
-.main-div {
-    position: relative;
-    min-height: 100vh;
-    padding-bottom: 4rem; /* Gives breathing room at the bottom */
-}
-
 .info-container {
     position: absolute;
     bottom: 20px;
     right: 20px;
+    max-width: 340px;
     background-color: #f8f9fa;
     color: #111827;
-    padding: 10px 15px;
+    padding: 14px 18px;
     border: 1px solid #ddd;
-    border-radius: 6px;
+    border-radius: 10px;
+    text-align: center;
 }
+
+.info-container p {
+    margin: 0 0 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.info-container a {
+    display: inline-block;
+    text-decoration: none;
+    color: #111827;
+    background-color: #e5e7eb;
+    padding: 5px 10px;
+    margin: 3px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.info-container a:hover {
+    background-color: #111827;
+    color: #38c48c;
+}
+
 .container {
     max-width: 600px;
     margin: 0 auto;
