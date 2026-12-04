@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Tim Reinisch, Nico Habig, Frederik van der Linde">
+    <title>STONKS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>STONKS</h1>
+        <p>We make it count</p>
+    </header>
+
+    <main class="container">
+        <section class="question-group name-div">
+            <label for="name">Wie heißen Sie?</label>
+            <input type="text" id="name" name="name" placeholder="Ihr Name...">
+        </section>
+
+        <section class="question-group age">
+            <h2>Wie alt sind Sie?</h2>
+            <div class="button-group">
+                <button type="button" id="age-below-20">Unter 20</button>
+                <button type="button" id="age-20-40">20 bis 40</button>
+                <button type="button" id="age-40-60">40 bis 60</button>
+                <button type="button" id="age-over-60">Über 60</button>
+            </div>
+        </section>
+
+        <section class="question-group leftover-money">
+            <h2>Wie viel bleibt Ihnen monatlich nach Abzug Ihrer Ausgaben zum Investieren übrig?</h2>
+            <div class="button-group">
+                <button type="button" id="budget-below-500">Unter 500 €</button>
+                <button type="button" id="budget-500-1500">500 € bis 1.500 €</button>
+                <button type="button" id="budget-1500-3000">1.500 € bis 3.000 €</button>
+                <button type="button" id="budget-over-3000">Mehr als 3.000 €</button>
+            </div>
+        </section>
+
+        <section class="question-group invest-time">
+            <h2>Wie lange möchten Sie investieren?</h2>
+            <div class="button-group">
+                <button type="button" id="time-1y">1 Jahr</button>
+                <button type="button" id="time-3y">3 Jahre</button>
+                <button type="button" id="time-5y">5 Jahre</button>
+                <button type="button" id="time-10y">10 Jahre</button>
+            </div>
+        </section>
+
+        <!-- Reset & Submit Button -->
+        <div class="reset-submit-container">
+            <button type="button" id="reset-btn">Eingaben zurücksetzen</button><br><br>
+            <a href="invest_opt/invest-opt.html" class="button" id="submit-btn">Eingaben absenden</a>
+        </div>
+    </main>
+</body>
+</html>

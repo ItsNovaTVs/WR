@@ -1,0 +1,165 @@
+/* Global Reset & Typography */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: #38c48c;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.header {
+    padding: 2.5rem 1rem 1rem;
+    text-align: center;
+    color: #111827;
+}
+
+.header h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.header p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    padding-left: 0.45em;
+    margin: 0.5rem 0 0;
+}
+
+
+/* Main Content Layout */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.question-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.question-group h2,
+.question-group label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+    color: #111827;
+}
+
+/* Text Input */
+input[type="text"] {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #111827;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.15);
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.85rem 1.25rem;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #111827;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s, transform 0.1s, color 0.2s;
+}
+
+button:hover {
+    background-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+button.active {
+    background-color: #111827;
+    color: #38c48c;
+    border-color: #111827;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+    transform: none !important;
+}
+
+/* Keeps the active disabled button looking prominent */
+button.active:disabled {
+    opacity: 1;
+}
+
+/* Reset & Submit Button */
+.reset-submit-container {
+    margin-top: 1rem;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+#reset-btn {
+    background-color: #111827;
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#reset-btn:hover {
+    background-color: #1f2937;
+    transform: translateY(-1px);
+}
+
+#submit-btn {
+    text-decoration: none;
+    background-color: #111827;
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#submit-btn:hover {
+    background-color: #1f2937;
+    transform: translateY(-1px);
+}

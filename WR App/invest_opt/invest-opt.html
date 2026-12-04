@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STONKS - Ihre Strategie</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>STONKS</h1>
+        <p>We make it count</p>
+    </header>
+
+    <main class="container">
+        <!-- Greeting & Summary Section -->
+        <section class="question-group">
+            <h2>Hallo, <span id="display-name">Investor</span>!</h2>
+            <p class="summary-text">Basierend auf Ihren Angaben haben wir Ihre optimale Anlagestrategie ermittelt:</p>
+        </section>
+
+        <!-- Results Card -->
+        <section class="question-group">
+            <h2>Ihre empfohlenen Anlageoptionen</h2>
+            <div id="results-card" class="results-box">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Navigation Back -->
+        <div class="reset-container">
+            <a href="../index.html" class="button" id="back-btn">Zurück zur Eingabe</a>
+        </div>
+    </main>
+</body>
+</html>
