@@ -79,3 +79,19 @@ if (resetButton) {
         location.reload();
     });
 }
+
+//Splash Screen
+const splashScreen = document.getElementbyId("splash-screen");
+const continueButton = document.getElementbyId("continue-btn");
+
+if (sessionStorage.getItem("enteredSite") === "true") {
+    splashScreen.style.display = "none";
+} else {
+    document.body.style.overflow = "hidden";
+}
+
+continueButton.addEventListener("click", () => {
+    splashScreen.classList.add("hidden");
+    document.body.style.overflow = "auto";
+    sessionStorage.setItem("enteredSite", "true")
+}
