@@ -38,8 +38,9 @@ html, body {
 /* Main Content Layout */
 
 .main-div {
-   position: relative;
-    min-height: 100hv;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 4rem; /* Gives breathing room at the bottom */
 }
 
 .info-container {
@@ -47,11 +48,11 @@ html, body {
     bottom: 20px;
     right: 20px;
     background-color: #f8f9fa;
+    color: #111827;
     padding: 10px 15px;
     border: 1px solid #ddd;
     border-radius: 6px;
 }
-
 .container {
     max-width: 600px;
     margin: 0 auto;
