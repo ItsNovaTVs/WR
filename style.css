@@ -61,7 +61,7 @@ html, body {
     cursor: pointer;
 }
 
-#pre-screen.hidden {
+#splash-screen.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
