@@ -80,18 +80,25 @@ if (resetButton) {
     });
 }
 
-//Splash Screen
+
+// Splash Screen
 const splashScreen = document.getElementById("splash-screen");
 const continueButton = document.getElementById("continue-btn");
 
-if (sessionStorage.getItem("enteredSite") === "true") {
-    splashScreen.style.display = "none";
-} else {
-    document.body.style.overflow = "hidden";
-}
+if (splashScreen && continueButton) {
+    const hasEntered = sessionStorage.getItem("enteredSite") === "true";
 
-continueButton.addEventListener("click", () => {
-    splashScreen.classList.add("hidden");
-    document.body.style.overflow = "auto";
-    sessionStorage.setItem("enteredSite", "true")
-});
+    if (hasEntered) {
+        splashScreen.classList.add("hidden");
+        document.body.style.overflow = "auto";
+    } else {
+        document.body.style.overflow = "hidden";
+    }
+
+    continueButton.addEventListener("click", () => {
+        splashScreen.classList.add("hidden");
+        document.body.style.overflow = "auto";
+
+        sessionStorage.setItem("enteredSite", "true");
+    });
+}
