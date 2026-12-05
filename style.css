@@ -15,7 +15,7 @@ html, body {
 .header {
     padding: 2.5rem 1rem 1rem;
     text-align: center;
-    color: #111827;
+    color: black;
 }
 
 .header h1 {
@@ -81,10 +81,11 @@ html, body {
     right: 0;
     bottom: 0;
     background-color: #f8f9fa;
-    color: #111827;
+    color: black;
     padding: 14px 20px;
     border-top: 1px solid #ddd;
     text-align: center;
+    padding-right: 230px;
 }
 
 .info-container p {
@@ -96,7 +97,7 @@ html, body {
 .info-container a {
     display: inline-block;
     text-decoration: none;
-    color: #111827;
+    color: black;
     background-color: #e5e7eb;
     padding: 6px 12px;
     margin: 3px;
@@ -107,7 +108,55 @@ html, body {
 }
 
 .info-container a:hover {
-    background-color: #111827;
+    background-color: black;
+    color: #38c48c;
+}
+
+.info-container button {
+    color: black;
+    background-color: #e5e7eb;
+    padding: 6px 12px;
+    margin: 3px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.info-container button:hover {
+    transform: none;
+    background-color: black;
+    color: #c73b73;
+    cursor: not-allowed;
+}
+
+.home {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    background-color: #f8f9fa;
+    color: black;
+    padding: 14px 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.home a {
+    display: inline-block;
+    text-decoration: none;
+    color: black;
+    background-color: #e5e7eb;
+    padding: 6px 12px;
+    margin: 3px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.home a:hover {
+    background-color: black;
     color: #38c48c;
 }
 
@@ -131,7 +180,7 @@ html, body {
     font-size: 1.2rem;
     font-weight: bold;
     margin: 0;
-    color: #111827;
+    color: black;
 }
 
 /* Text Input */
@@ -142,13 +191,13 @@ input[type="text"] {
     border: 2px solid #ffffff;
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.9);
-    color: #111827;
+    color: black;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input[type="text"]:focus {
-    border-color: #111827;
+    border-color: black;
     box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.15);
 }
 
@@ -165,7 +214,7 @@ button {
     font-weight: bold;
     padding: 0.85rem 1.25rem;
     background-color: rgba(255, 255, 255, 0.85);
-    color: #111827;
+    color: black;
     border: 2px solid transparent;
     border-radius: 8px;
     cursor: pointer;
@@ -179,9 +228,9 @@ button:hover {
 }
 
 button.active {
-    background-color: #111827;
+    background-color: black;
     color: #38c48c;
-    border-color: #111827;
+    border-color: black;
 }
 
 button:disabled {
@@ -196,33 +245,16 @@ button.active:disabled {
 }
 
 /* Reset & Submit Button */
-.reset-submit-container {
+.submit-container {
     margin-top: 1rem;
     text-align: center;
     padding-bottom: 2rem;
 }
 
-#reset-btn {
-    background-color: #111827;
-    color: #ffffff;
-    border: none;
-    padding: 0.85rem 1.5rem;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-#reset-btn:hover {
-    background-color: #1f2937;
-    transform: translateY(-1px);
-}
-
 #submit-btn {
+    display: inline-block;
     text-decoration: none;
-    background-color: #111827;
+    background-color: black;
     color: #ffffff;
     border: none;
     padding: 0.85rem 1.5rem;
@@ -237,4 +269,26 @@ button.active:disabled {
 #submit-btn:hover {
     background-color: #1f2937;
     transform: translateY(-1px);
+}
+
+.reset-container {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+}
+
+#reset-btn {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    background-color: #e5e7eb;
+    color: black;
+    border: 0;
+    border-radius: 6px;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#reset-btn:hover {
+    background-color: black;
+    color: #38c48c;
 }
