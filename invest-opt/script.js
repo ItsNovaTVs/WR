@@ -29,11 +29,11 @@ const answerLabels = {
         "time-5y": "Erst in einigen Jahren",
         "time-10y": "Ich weiß es noch nicht"
     },
-    "risk-comfort": {
-        "risk-low": "Ich würde mir Sorgen machen",
-        "risk-cautious": "Ich würde abwarten",
-        "risk-balanced": "Ich würde ruhig bleiben",
-        "risk-high": "Ich würde mehr investieren"
+    "saving-style": {
+        "saving-monthly": "Jeden Monat einen festen Betrag",
+        "saving-once": "Einmalig einen Betrag",
+        "saving-both": "Beides",
+        "saving-unsure": "Ich bin mir noch nicht sicher"
     },
     "savings-buffer": {
         "buffer-none": "Nein",
@@ -59,7 +59,7 @@ const questionLabels = {
     age: "Alter",
     "leftover-money": "Monatlicher Sparbetrag",
     "invest-time": "Wann du das Geld brauchst",
-    "risk-comfort": "Umgang mit Wertverlust",
+    "saving-style": "Sparweise",
     "savings-buffer": "Geld für Notfälle",
     experience: "Erfahrung mit Geldanlagen",
     goal: "Dein Sparziel"
@@ -122,12 +122,11 @@ const investmentInfo = {
 
 function getOptions() {
     const shortTime = data["invest-time"] === "time-1y" || data["invest-time"] === "time-3y";
-    const lowRisk = data["risk-comfort"] === "risk-low" || data["risk-comfort"] === "risk-cautious";
     const prioritySecurity = data.goal === "goal-security";
     const priorityIncome = data.goal === "goal-income";
     const options = [];
 
-    if (shortTime || lowRisk || prioritySecurity) {
+    if (shortTime || prioritySecurity || data["savings-buffer"] === "buffer-none") {
         options.push("tagesgeld");
         if (!shortTime) options.push("festgeld");
     } else if (priorityIncome) {
@@ -136,7 +135,7 @@ function getOptions() {
         options.push("tagesgeld", "etfs");
     } else {
         options.push("etfs");
-        if (data["risk-comfort"] === "risk-high") options.push("aktien");
+        if (data.experience === "experience-confident" && data.goal === "goal-growth") options.push("aktien");
     }
 
     return options;

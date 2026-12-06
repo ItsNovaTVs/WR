@@ -8,7 +8,7 @@ const defaultData = {
     age: "",
     "leftover-money": "",
     "invest-time": "",
-    "risk-comfort": "",
+    "saving-style": "",
     "savings-buffer": "",
     experience: "",
     goal: ""
