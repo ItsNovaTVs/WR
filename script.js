@@ -52,7 +52,7 @@ function updateQuestion() {
         question.setAttribute("aria-hidden", String(index !== currentStep));
     });
 
-    const percent = Math.round(((currentStep + 1) / questions.length) * 100);
+    const percent = Math.round((currentStep / questions.length) * 100);
     stepLabel.textContent = `FRAGE ${currentStep + 1} VON ${questions.length}`;
     progressPercent.textContent = `${percent} %`;
     progressFill.style.width = `${percent}%`;

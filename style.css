@@ -15,7 +15,7 @@ html,body{background:#38c48c;color:#fff;font-family:Arial,Helvetica,sans-serif;m
 .form-shell{max-width:650px;margin:0 auto;padding:1.25rem 1.5rem 0}
 .progress-row{display:flex;justify-content:space-between;color:#123b29;font-size:.72rem;font-weight:bold;letter-spacing:.12em}
 .progress-track{height:5px;background:rgba(255,255,255,.55);border-radius:8px;margin:10px 0 0;overflow:hidden}
-#progress-fill{display:block;width:13%;height:100%;background:#000;border-radius:8px;transition:width .25s ease}
+#progress-fill{display:block;width:0;height:100%;background:#000;border-radius:8px;transition:width .25s ease}
 .question-stage{padding-top:1.3rem}
 .question-group{display:none;min-height:300px;flex-direction:column;gap:.75rem;animation:enter .2s ease both}
 .question-group.is-current{display:flex}
