@@ -1,10 +1,17 @@
+(function () {
+if (!document.querySelector(".question-group")) return;
+
 const STORAGE_KEY = "stonksData";
 
 const defaultData = {
     name: "",
     age: "",
     "leftover-money": "",
-    "invest-time": ""
+    "invest-time": "",
+    "risk-comfort": "",
+    "savings-buffer": "",
+    experience: "",
+    goal: ""
 };
 
 function loadFromLocalStorage() {
@@ -18,74 +25,133 @@ function loadFromLocalStorage() {
 }
 
 const userData = loadFromLocalStorage();
+const questions = [...document.querySelectorAll(".question-group")];
+const categories = questions.map((question) => [...question.classList].find((className) => className !== "question-group"));
+const nameInput = document.getElementById("name");
+const backButton = document.getElementById("back-btn");
+const nextButton = document.getElementById("next-btn");
+const errorMessage = document.getElementById("form-error");
+const stepLabel = document.getElementById("step-label");
+const progressPercent = document.getElementById("progress-percent");
+const progressFill = document.getElementById("progress-fill");
+const progressTrack = document.querySelector(".progress-track");
+let currentStep = 0;
 
 function saveToLocalStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
 }
 
-// Handle name input
-const nameInput = document.getElementById("name");
-if (nameInput) {
-    nameInput.value = userData.name;
+function hasAnswer(index) {
+    const category = categories[index];
+    return category === "name" ? userData.name.trim().length > 0 : Boolean(userData[category]);
+}
 
+function updateQuestion() {
+    questions.forEach((question, index) => {
+        question.classList.toggle("is-current", index === currentStep);
+        question.setAttribute("aria-hidden", String(index !== currentStep));
+    });
+
+    const percent = Math.round(((currentStep + 1) / questions.length) * 100);
+    stepLabel.textContent = `FRAGE ${currentStep + 1} VON ${questions.length}`;
+    progressPercent.textContent = `${percent} %`;
+    progressFill.style.width = `${percent}%`;
+    progressTrack.setAttribute("aria-valuenow", String(percent));
+    backButton.disabled = currentStep === 0;
+    nextButton.innerHTML = currentStep === questions.length - 1
+        ? 'Profil ansehen <span aria-hidden="true">→</span>'
+        : 'Weiter <span aria-hidden="true">→</span>';
+    nextButton.disabled = !hasAnswer(currentStep);
+    errorMessage.textContent = "";
+
+    const currentInput = questions[currentStep].querySelector("input");
+    if (currentInput) window.setTimeout(() => currentInput.focus(), 30);
+}
+
+function goToStep(index) {
+    if (index < 0 || index >= questions.length) return;
+    currentStep = index;
+    updateQuestion();
+}
+
+if (nameInput) {
+    nameInput.value = userData.name || "";
     nameInput.addEventListener("input", (event) => {
         userData.name = event.target.value;
         saveToLocalStorage();
+        nextButton.disabled = !hasAnswer(currentStep);
+        errorMessage.textContent = "";
+    });
+    nameInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            nextButton.click();
+        }
     });
 }
 
-// Handle button groups with locking
-const questionCategories = ["age", "leftover-money", "invest-time"];
+categories.forEach((category, index) => {
+    if (category === "name") return;
+    const container = questions[index];
+    const buttons = [...container.querySelectorAll(".button-group button")];
 
-questionCategories.forEach((category) => {
-    const container = document.querySelector(`.${category}`);
-    if (!container) return;
-
-    const buttons = container.querySelectorAll("button");
-
-    const lockButtons = () => {
-        buttons.forEach((btn) => {
-            btn.disabled = true;
+    buttons.forEach((button) => {
+        if (userData[category] === button.id) button.classList.add("active");
+        button.setAttribute("aria-pressed", String(userData[category] === button.id));
+        button.addEventListener("click", () => {
+            buttons.forEach((choice) => {
+                const isSelected = choice === button;
+                choice.classList.toggle("active", isSelected);
+                choice.setAttribute("aria-pressed", String(isSelected));
+            });
+            userData[category] = button.id;
+            saveToLocalStorage();
+            nextButton.disabled = false;
+            errorMessage.textContent = "";
         });
-    };
+    });
 
-    if (userData[category]) {
-        buttons.forEach((button) => {
-            if (userData[category] === button.id) {
-                button.classList.add("active");
-            }
-        });
-        lockButtons();
-    }
-
-    container.addEventListener("click", (event) => {
-        const clickedButton = event.target.closest("button");
-        if (!clickedButton || clickedButton.disabled) return;
-
-        buttons.forEach((btn) => btn.classList.remove("active"));
-        clickedButton.classList.add("active");
-
-        userData[category] = clickedButton.id;
-        saveToLocalStorage();
-        lockButtons();
+    container.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        const selectedIndex = buttons.indexOf(document.activeElement);
+        if (selectedIndex < 0) return;
+        event.preventDefault();
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        buttons[(selectedIndex + direction + buttons.length) % buttons.length].focus();
     });
 });
 
-// Handle Reset Button
-const resetButton = document.getElementById("reset-btn");
-if (resetButton) {
-    resetButton.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        location.reload();
-    });
-}
+backButton.addEventListener("click", () => goToStep(currentStep - 1));
+nextButton.addEventListener("click", () => {
+    if (!hasAnswer(currentStep)) {
+        errorMessage.textContent = currentStep === 0 ? "Gib bitte deinen Vornamen ein, um fortzufahren." : "Wähle bitte eine Antwort aus.";
+        return;
+    }
 
-//Splash Screen
+    if (currentStep < questions.length - 1) {
+        goToStep(currentStep + 1);
+        return;
+    }
+
+    window.location.href = "invest-opt/invest-opt.html";
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.target.matches("input")) {
+        event.preventDefault();
+        if (!nextButton.disabled) nextButton.click();
+    }
+});
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+});
+
 const splashScreen = document.getElementById("splash-screen");
 const continueButton = document.getElementById("continue-btn");
-
 if (sessionStorage.getItem("enteredSite") === "true") {
-    splashScreen.style.display = "none";
+    splashScreen.classList.add("hidden");
 } else {
     document.body.style.overflow = "hidden";
 }
@@ -93,5 +159,8 @@ if (sessionStorage.getItem("enteredSite") === "true") {
 continueButton.addEventListener("click", () => {
     splashScreen.classList.add("hidden");
     document.body.style.overflow = "auto";
-    sessionStorage.setItem("enteredSite", "true")
+    sessionStorage.setItem("enteredSite", "true");
 });
+
+updateQuestion();
+})();

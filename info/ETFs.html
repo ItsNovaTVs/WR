@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Tim Reinisch, Nico Habig, Frederik van der Linde">
+        <title>STONKS - ETFs</title>
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js" defer></script>
+    </head>
+    <body>
+        <div class="home">
+            <a href="../index.html" class="button" id="main-menu">Zurück zum Hauptmenü</a>
+        </div>
+
+        <header class="header">
+            <br><br>
+            <h1>STONKS</h1>
+            <p>ETFs Infoscreen</p>
+        </header>
+
+        <div class="main-div">
+            <main class="container">
+                <section class="etf-infos">
+                    <h2>ETFs</h2>
+                    <div class="language-switch" role="group" aria-label="Erklärungssprache wählen"><button type="button" class="language-button" data-language="factual" aria-pressed="true">Fachlich</button><button type="button" class="language-button" data-language="simple" aria-pressed="false">Einfach</button></div>
+                    <p class="info-explanation" data-language="factual">Ein ETF ist ein Investmentfonds, dessen Anteile an der Börse gehandelt werden. Viele ETFs bilden einen Index nach und investieren dadurch gleichzeitig in mehrere Wertpapiere; wie breit gestreut wird, hängt vom jeweiligen Index ab. Der Börsenkurs schwankt und kann auch deutlich fallen. Zusätzlich fallen je nach Produkt laufende Kosten und möglicherweise weitere Gebühren an.</p>
+                    <p class="info-explanation" data-language="simple" hidden>Ein ETF ist wie ein Korb, in dem viele verschiedene Anlagen liegen. Viele ETFs versuchen, einen Börsenindex nachzumachen. Wenn die Anlagen im Korb an Wert verlieren, sinkt auch der ETF. Für den ETF können außerdem Gebühren anfallen.</p>
+                </section>
+            </main>
+
+            <div class="info-container">
+                <p>Infos über Anlagemöglichkeiten</p>
+                <a href="Tagesgeld.html" class="button" id="tagesgeld-btn">Tagesgeld</a> 
+                <a href="Festgeld.html" class="button" id="festgeld-btn">Festgeld</a> 
+                <a href="Anleihen.html" class="button" id="anleihen-btn">Anleihen</a>
+                <a href="Aktien.html" class="button" id="aktien-btn">Aktien</a>
+                <button type="button" id="btn-lck">ETFs</button>
+                <a href="Kryptowerte.html" class="button" id="krypto-btn">Kryptowerte</a>
+            </div>
+        </div>
+        <script src="info.js" defer></script>
+    </body>

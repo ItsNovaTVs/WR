@@ -1,294 +1,56 @@
-/* Global Reset & Typography */
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-html, body {
-    background-color: #38c48c;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
-
-.header {
-    padding: 2.5rem 1rem 1rem;
-    text-align: center;
-    color: black;
-}
-
-.header h1 {
-    font-size: 4rem;
-    font-weight: 900;
-    margin: 0;
-    letter-spacing: 0.04em;
-    line-height: 1;
-}
-
-.header p {
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.45em;
-    padding-left: 0.45em;
-    margin: 0.5rem 0 0;
-}
-
-/* Splash Screen */
-
-#splash-screen {
-   position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #38c48c;
-    color: #ffffff;
-    display: flex;
-    justify-content: center;
-    z-index: 9999;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.splash-screen-content {
-    text-align: center;
-}
-
-#continue-btn {
-    margin-top: 20px;
-    padding: 12px 24px;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-#splash-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Main Content Layout */
-
-.main-div {
-    position: relative;
-    min-height: 100vh;
-    padding-bottom: 120px; /* Prevents content from sitting under the bottom bar */
-}
-
-.info-container {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #f8f9fa;
-    color: black;
-    padding: 14px 20px;
-    border-top: 1px solid #ddd;
-    text-align: center;
-    padding-right: 230px;
-}
-
-.info-container p {
-    margin: 0 0 10px;
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-.info-container a {
-    display: inline-block;
-    text-decoration: none;
-    color: black;
-    background-color: #e5e7eb;
-    padding: 6px 12px;
-    margin: 3px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.info-container a:hover {
-    background-color: black;
-    color: #38c48c;
-}
-
-.info-container button {
-    color: black;
-    background-color: #e5e7eb;
-    padding: 6px 12px;
-    margin: 3px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.info-container button:hover {
-    transform: none;
-    background-color: black;
-    color: #c73b73;
-    cursor: not-allowed;
-}
-
-.home {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    background-color: #f8f9fa;
-    color: black;
-    padding: 14px 20px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-.home a {
-    display: inline-block;
-    text-decoration: none;
-    color: black;
-    background-color: #e5e7eb;
-    padding: 6px 12px;
-    margin: 3px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.home a:hover {
-    background-color: black;
-    color: #38c48c;
-}
-
-.container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.question-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.question-group h2,
-.question-group label {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin: 0;
-    color: black;
-}
-
-/* Text Input */
-input[type="text"] {
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 0.75rem 1rem;
-    border: 2px solid #ffffff;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.9);
-    color: black;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input[type="text"]:focus {
-    border-color: black;
-    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.15);
-}
-
-/* Buttons */
-.button-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-button {
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    padding: 0.85rem 1.25rem;
-    background-color: rgba(255, 255, 255, 0.85);
-    color: black;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: left;
-    transition: background-color 0.2s, transform 0.1s, color 0.2s;
-}
-
-button:hover {
-    background-color: #ffffff;
-    transform: translateY(-1px);
-}
-
-button.active {
-    background-color: black;
-    color: #38c48c;
-    border-color: black;
-}
-
-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.85;
-    transform: none !important;
-}
-
-/* Keeps the active disabled button looking prominent */
-button.active:disabled {
-    opacity: 1;
-}
-
-/* Reset & Submit Button */
-.submit-container {
-    margin-top: 1rem;
-    text-align: center;
-    padding-bottom: 2rem;
-}
-
-#submit-btn {
-    display: inline-block;
-    text-decoration: none;
-    background-color: black;
-    color: #ffffff;
-    border: none;
-    padding: 0.85rem 1.5rem;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-#submit-btn:hover {
-    background-color: #1f2937;
-    transform: translateY(-1px);
-}
-
-.reset-container {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-}
-
-#reset-btn {
-    font-size: 0.85rem;
-    padding: 6px 12px;
-    background-color: #e5e7eb;
-    color: black;
-    border: 0;
-    border-radius: 6px;
-    text-align: center;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-#reset-btn:hover {
-    background-color: black;
-    color: #38c48c;
-}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:#38c48c;color:#fff;font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;min-height:100vh}
+.header{padding:2rem 1rem .5rem;text-align:center;color:#000}
+.header h1{font-size:4rem;font-weight:900;margin:0;letter-spacing:.04em;line-height:1}
+.header p{font-size:.95rem;font-weight:600;letter-spacing:.3em;margin:.5rem 0 0}
+#splash-screen{position:fixed;inset:0;width:100%;height:100%;background:#38c48c;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s ease,visibility .4s ease}
+.splash-screen-content{width:min(90%,620px);text-align:center;padding:2rem}
+.splash-screen-content .eyebrow{font-weight:bold;letter-spacing:.16em;color:#000;font-size:.8rem}
+.splash-screen-content h1{color:#000;font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:1rem 0}
+.splash-screen-content p{color:#102b20;line-height:1.6}
+.privacy-note{display:block;color:#175a3b;font-size:.8rem;margin-top:1rem}
+#splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.main-div{position:relative;min-height:calc(100vh - 120px);padding-bottom:150px}
+.container{max-width:620px;margin:0 auto;padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.form-shell{max-width:650px;margin:0 auto;padding:1.25rem 1.5rem 0}
+.progress-row{display:flex;justify-content:space-between;color:#123b29;font-size:.72rem;font-weight:bold;letter-spacing:.12em}
+.progress-track{height:5px;background:rgba(255,255,255,.55);border-radius:8px;margin:10px 0 0;overflow:hidden}
+#progress-fill{display:block;width:13%;height:100%;background:#000;border-radius:8px;transition:width .25s ease}
+.question-stage{padding-top:1.3rem}
+.question-group{display:none;min-height:300px;flex-direction:column;gap:.75rem;animation:enter .2s ease both}
+.question-group.is-current{display:flex}
+@keyframes enter{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.question-number{color:#145534;font-size:.8rem;font-weight:bold;letter-spacing:.12em}
+.question-group h2,.question-group label{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:bold;line-height:1.25;margin:0;color:#000}
+.question-hint{margin:0 0 .4rem;color:#123b29;font-size:.92rem;line-height:1.5}
+input[type=text]{font-family:inherit;font-size:1.1rem;padding:.85rem 1rem;border:2px solid #fff;border-radius:8px;background:rgba(255,255,255,.92);color:#000;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.button-group{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.button-group button{font-family:inherit;font-size:1rem;font-weight:bold;padding:.8rem 1rem;background:rgba(255,255,255,.88);color:#000;border:2px solid transparent;border-radius:8px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:.75rem;min-height:52px;transition:background .16s,transform .12s,color .16s,border-color .16s}
+.button-group button:hover{background:#fff;transform:translateY(-1px)}
+.button-group button.active{background:#000;color:#38c48c;border-color:#000}
+.choice-key{display:grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid rgba(0,0,0,.22);border-radius:5px;font-size:.72rem}
+.button-group button.active .choice-key{border-color:#38c48c}
+.question-controls{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,0,0,.18);padding-top:1rem}
+.nav-button,.primary-button{font-family:inherit;font-size:.95rem;font-weight:bold;border:0;border-radius:8px;padding:.75rem 1rem;cursor:pointer;transition:background .15s,transform .15s;color:#000}
+.nav-button{background:transparent;padding-left:0}.nav-button:hover{color:#fff}.nav-button:disabled{opacity:.45;cursor:default}
+.primary-button{background:#000;color:#fff}.primary-button:hover{background:#17251c;transform:translateY(-1px)}.primary-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.control-right{display:flex;align-items:center;gap:1rem}.keyboard-hint{font-size:.75rem;color:#175a3b}
+.form-error{min-height:18px;margin:.45rem 0 0;color:#5d1010;font-size:.85rem}
+.support-row{max-width:620px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 1.5rem;color:#175a3b;font-size:.75rem}
+#reset-btn{font-size:.8rem;padding:6px 12px;background:#e5e7eb;color:#000;border:0;border-radius:6px;cursor:pointer}#reset-btn:hover{background:#000;color:#38c48c}
+.info-container{position:absolute;left:0;right:0;bottom:0;background:#f8f9fa;color:#000;padding:14px 20px;text-align:center;border-top:1px solid #ddd}
+.info-container p{margin:0 0 10px;font-weight:600;font-size:.95rem}
+.info-container a,.info-container button,.home a{display:inline-block;text-decoration:none;color:#000;background:#e5e7eb;padding:7px 12px;margin:3px;border:0;border-radius:6px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.info-container a:hover,.info-container button:hover,.home a:hover{background:#000;color:#38c48c}
+.info-container button[aria-current=true],.info-container button:disabled,.info-container #btn-lck{background:#000;color:#38c48c;cursor:default;opacity:1}
+.home{position:absolute;left:0;right:0;top:0;background:#f8f9fa;color:#000;padding:14px 20px;border-bottom:1px solid #ddd;text-align:left}
+main.container>section[class$="-infos"]{padding:1.4rem;background:rgba(255,255,255,.9);border-radius:8px;color:#111;line-height:1.65}
+main.container>section[class$="-infos"] h2{margin:.1rem 0 1rem;color:#111}
+main.container>section[class$="-infos"] h3{margin:1rem 0 .4rem;color:#111}
+.language-switch{display:flex;gap:.45rem;margin:0 0 1rem}
+.language-button{padding:.5rem .85rem;border:1px solid #111;border-radius:6px;background:#fff;color:#111;font:600 .9rem Arial,Helvetica,sans-serif;cursor:pointer}
+.language-button[aria-pressed=true]{background:#111;color:#fff}
+.info-explanation{margin:0;line-height:1.7}
+@media(max-width:600px){.header h1{font-size:3rem}.main-div{padding-bottom:205px}.form-shell{padding:1rem 1.1rem 0}.container{padding:1rem}.question-group{min-height:340px}.button-group{grid-template-columns:1fr}.question-controls{padding-top:.8rem}.keyboard-hint{display:none}.support-row{align-items:flex-start;padding:0 1rem;font-size:.68rem}.info-container{padding:10px}.info-container a,.info-container button{font-size:.77rem;padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

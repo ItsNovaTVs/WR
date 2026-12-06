@@ -14,71 +14,87 @@
         <p>We make it count</p>
     </header>
 
-    <div id="splash-screen">
+    <div id="splash-screen" role="dialog" aria-labelledby="welcome-title">
         <div class="splash-screen-content">
-            <h1>Willkomke bei <i>STONKS</i></h1>
-            <p>Placeholder</p>
-            <button id="continue-btn">Fortfahren</button>
+            <h1 id="welcome-title">Willkommen bei <i>STONKS</i></h1>
+            <p>Du möchtest investieren?</p>
+            <p>Beantworte ein paar kurze Fragen und finde heraus, welche Anlageformen es gibt.</p>
+            <button id="continue-btn" class="primary-button" type="button">Fortfahren</button>
         </div>
     </div>
-        
-    <div class="main-div">
-        <main class="container">
-            <section class="question-group name-div">
-                <label for="name">Wie heißen Sie?</label>
-                <input type="text" id="name" name="name" placeholder="Ihr Name...">
-            </section>
-    
-            <section class="question-group age">
-                <h2>Wie alt sind Sie?</h2>
-                <div class="button-group">
-                    <button type="button" id="age-below-20">Unter 20</button>
-                    <button type="button" id="age-20-40">20 bis 40</button>
-                    <button type="button" id="age-40-60">40 bis 60</button>
-                    <button type="button" id="age-over-60">Über 60</button>
-                </div>
-            </section>
-    
-            <section class="question-group leftover-money">
-                <h2>Wie viel bleibt Ihnen monatlich nach Abzug Ihrer Ausgaben zum Investieren übrig?</h2>
-                <div class="button-group">
-                    <button type="button" id="budget-below-500">Unter 500 €</button>
-                    <button type="button" id="budget-500-1500">500 € bis 1.500 €</button>
-                    <button type="button" id="budget-1500-3000">1.500 € bis 3.000 €</button>
-                    <button type="button" id="budget-over-3000">Mehr als 3.000 €</button>
-                </div>
-            </section>
-    
-            <section class="question-group invest-time">
-                <h2>Wie lange möchten Sie investieren?</h2>
-                <div class="button-group">
-                    <button type="button" id="time-1y">1 Jahr</button>
-                    <button type="button" id="time-3y">3 Jahre</button>
-                    <button type="button" id="time-5y">5 Jahre</button>
-                    <button type="button" id="time-10y">10 Jahre</button>
-                </div>
-            </section>
-    
-            <!-- Submit Button -->
-            <div class="submit-container">
-                 <a href="invest-opt/invest-opt.html" class="button" id="submit-btn">Eingaben absenden</a>
-            </div>
-        </main>
-        
-        <!-- Info Buttons -->
-            <div class="info-container">
-                <p>Informationen über Anlagemöglichkeiten</p>
-                <a href="info/Tagesgeld.html" class="button" id="tagesgeld-btn">Tagesgeld</a>
-                <a href="info/Festgeld.html" class="button" id="festgeld-btn">Festgeld</a>
-                <a href="info/Anleihen.html" class="button" id="anleihen-btn">Anleihen</a>
-                <a href="info/Aktien.html" class="button" id="aktien-btn">Aktien</a>
-                <a href="info/ETFs.html" class="button" id="etf-btn">ETFs</a>
-                <a href="info/Kryptowerte.html" class="button" id="krypto-btn">Kryptowerte</a>
-            </div>
 
-            <div class="reset-container">
-                <button id="reset-btn">Eingaben zurücksetzen</button>
+    <main class="main-div">
+        <section class="form-shell" aria-label="Anlageprofil erstellen">
+            <div class="progress-row"><span id="step-label">FRAGE 1 VON 8</span><span id="progress-percent">13 %</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="13"><span id="progress-fill"></span></div>
+
+            <div class="question-stage">
+                <section class="question-group name" data-title="Wie heißt du?" data-hint="">
+                    <span class="question-number">01</span><label for="name">Wie heißt du?</label>
+                    <p class="question-hint">Gib deinen Vornamen ein.</p>
+                    <input type="text" id="name" name="name" placeholder="Dein Vorname" autocomplete="given-name" maxlength="60">
+                </section>
+
+                <section class="question-group age" data-title="Wie alt bist du?" data-hint="">
+                    <span class="question-number">02</span><h2>Wie alt bist du?</h2><p class="question-hint">Wähle deine Altersgruppe.</p>
+                    <div class="button-group">
+                        <button type="button" id="age-below-20"><span class="choice-key">A</span>Unter 20</button><button type="button" id="age-20-40"><span class="choice-key">B</span>20 bis 39</button><button type="button" id="age-40-60"><span class="choice-key">C</span>40 bis 59</button><button type="button" id="age-over-60"><span class="choice-key">D</span>60 oder älter</button>
+                    </div>
+                </section>
+
+                <section class="question-group leftover-money" data-title="Wie viel Geld kannst du jeden Monat sparen?" data-hint="">
+                    <span class="question-number">03</span><h2>Wie viel Geld kannst du jeden Monat sparen?</h2><p class="question-hint">Schätze den Betrag, der übrig bleibt.</p>
+                    <div class="button-group">
+                        <button type="button" id="budget-below-500"><span class="choice-key">A</span>Unter 500 €</button><button type="button" id="budget-500-1500"><span class="choice-key">B</span>500 € bis 1.499 €</button><button type="button" id="budget-1500-3000"><span class="choice-key">C</span>1.500 € bis 2.999 €</button><button type="button" id="budget-over-3000"><span class="choice-key">D</span>3.000 € oder mehr</button>
+                    </div>
+                </section>
+
+                <section class="question-group invest-time" data-title="Wann brauchst du das Geld wieder?" data-hint="">
+                    <span class="question-number">04</span><h2>Wann brauchst du das Geld wieder?</h2><p class="question-hint">Wähle ungefähr aus.</p>
+                    <div class="button-group">
+                        <button type="button" id="time-1y"><span class="choice-key">A</span>Bald (in 1–2 Jahren)</button><button type="button" id="time-3y"><span class="choice-key">B</span>In 3–5 Jahren</button><button type="button" id="time-5y"><span class="choice-key">C</span>Erst in einigen Jahren</button><button type="button" id="time-10y"><span class="choice-key">D</span>Ich weiß es noch nicht</button>
+                    </div>
+                </section>
+
+                <section class="question-group risk-comfort" data-title="Was würdest du tun, wenn deine Anlage weniger wert wird?" data-hint="">
+                    <span class="question-number">05</span><h2>Was würdest du tun, wenn deine Anlage weniger wert wird?</h2><p class="question-hint">Der Wert einer Anlage kann schwanken.</p>
+                    <div class="button-group">
+                        <button type="button" id="risk-low"><span class="choice-key">A</span>Ich würde mir Sorgen machen.</button><button type="button" id="risk-cautious"><span class="choice-key">B</span>Ich würde abwarten.</button><button type="button" id="risk-balanced"><span class="choice-key">C</span>Ich würde ruhig bleiben.</button><button type="button" id="risk-high"><span class="choice-key">D</span>Ich würde mehr investieren.</button>
+                    </div>
+                </section>
+
+                <section class="question-group savings-buffer" data-title="Hast du Geld für Notfälle gespart?" data-hint="">
+                    <span class="question-number">06</span><h2>Hast du Geld für Notfälle gespart?</h2><p class="question-hint">Zum Beispiel für eine kaputte Waschmaschine.</p>
+                    <div class="button-group">
+                        <button type="button" id="buffer-none"><span class="choice-key">A</span>Nein</button><button type="button" id="buffer-some"><span class="choice-key">B</span>Ein bisschen</button><button type="button" id="buffer-months"><span class="choice-key">C</span>Ja, für einige Monate</button><button type="button" id="buffer-unsure"><span class="choice-key">D</span>Ich weiß nicht</button>
+                    </div>
+                </section>
+
+                <section class="question-group experience" data-title="Hast du schon einmal Geld angelegt?" data-hint="">
+                    <span class="question-number">07</span><h2>Hast du schon einmal Geld angelegt?</h2><p class="question-hint">Zum Beispiel in Aktien, ETFs oder Festgeld.</p>
+                    <div class="button-group">
+                        <button type="button" id="experience-new"><span class="choice-key">A</span>Nein, noch nie</button><button type="button" id="experience-learning"><span class="choice-key">B</span>Nein, aber ich möchte mehr erfahren</button><button type="button" id="experience-some"><span class="choice-key">C</span>Ja, ein bisschen</button><button type="button" id="experience-confident"><span class="choice-key">D</span>Ja, schon öfter</button>
+                    </div>
+                </section>
+
+                <section class="question-group goal" data-title="Was ist dir beim Sparen am wichtigsten?" data-hint="">
+                    <span class="question-number">08</span><h2>Was ist dir beim Sparen am wichtigsten?</h2><p class="question-hint">Wähle, was am besten zu dir passt.</p>
+                    <div class="button-group">
+                        <button type="button" id="goal-security"><span class="choice-key">A</span>Mein Geld soll sicher sein</button><button type="button" id="goal-growth"><span class="choice-key">B</span>Mein Geld soll wachsen</button><button type="button" id="goal-income"><span class="choice-key">C</span>Ich möchte regelmäßig Geld bekommen</button><button type="button" id="goal-learning"><span class="choice-key">D</span>Ich möchte erst mehr lernen</button>
+                    </div>
+                </section>
+
+                <div class="question-controls"><button id="back-btn" class="nav-button back-button" type="button"><span aria-hidden="true">←</span> Zurück</button><div class="control-right"><span class="keyboard-hint">Enter zum Fortfahren</span><button id="next-btn" class="primary-button" type="button">Weiter <span aria-hidden="true">→</span></button></div></div>
             </div>
-    </div>
+            <p id="form-error" class="form-error" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="support-row"><span>Keine Anlageberatung. Informiere dich, bevor du investierst.</span><button id="reset-btn" type="button">Antworten zurücksetzen</button></div>
+
+        <aside class="info-container" aria-label="Mehr über Geldanlagen erfahren">
+            <div><span class="info-kicker">GUT ZU WISSEN</span><p>Du möchtest erst verschiedene Anlageformen kennenlernen?</p></div>
+            <nav class="info-links"><a href="info/Tagesgeld.html">Tagesgeld</a><a href="info/Festgeld.html">Festgeld</a><a href="info/Anleihen.html">Anleihen</a><a href="info/Aktien.html">Aktien</a><a href="info/ETFs.html">ETFs</a><a href="info/Kryptowerte.html">Kryptowerte</a></nav>
+        </aside>
+    </main>
 </body>
 </html>

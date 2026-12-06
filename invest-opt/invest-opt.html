@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Tim Reinisch, Nico Habig, Frederik van der Linde">
-    <title>STONKS - Ihre Strategie</title>
+    <title>STONKS - Deine Antworten</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -15,23 +15,26 @@
     </header>
 
     <main class="container">
-        <!-- Greeting & Summary Section -->
-        <section class="question-group">
-            <h2>Hallo, <span id="display-name">Investor</span>!</h2>
-            <p class="summary-text">Basierend auf Ihren Angaben haben wir Ihre optimale Anlagestrategie ermittelt:</p>
+        <section class="question-group intro-card">
+            <span class="eyebrow">DEIN ANLAGEPROFIL</span>
+            <h2>Danke, <span id="display-name">Investor</span>!</h2>
+            <p class="summary-text">Hier siehst du deine Antworten auf einen Blick.</p>
         </section>
 
-        <!-- Results Card -->
         <section class="question-group">
-            <h2>Ihre empfohlenen Anlageoptionen</h2>
-            <div id="results-card" class="results-box">
-                <!-- Dynamically populated via JavaScript -->
-            </div>
+            <h2>Deine Antworten</h2>
+            <dl id="answers-list" class="answers-list"></dl>
         </section>
 
-        <!-- Navigation Back -->
+        <section class="question-group">
+            <h2>Mögliche Anlageformen</h2>
+            <p class="summary-text">Für unser Schulprojekt passen zu deinen Antworten diese Beispiele:</p>
+            <div id="results-card" class="results-box"></div>
+            <p class="disclaimer">Das ist nur eine einfache Einordnung für das Schulprojekt und keine echte Anlageberatung.</p>
+        </section>
+
         <div class="reset-container">
-            <a href="../index.html" class="button" id="back-btn">Zurück zur Eingabe</a>
+            <a href="../index.html" class="button" id="back-btn">← Zurück zu den Fragen</a>
         </div>
     </main>
 </body>

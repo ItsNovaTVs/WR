@@ -78,6 +78,104 @@ html, body {
     color: #111827;
 }
 
+.intro-card {
+    padding-bottom: .5rem;
+}
+
+.eyebrow {
+    color: #111827;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.answers-list {
+    margin: 0;
+    padding: .25rem 1rem;
+    background: rgba(255, 255, 255, .85);
+    color: #111827;
+    border-radius: 8px;
+}
+
+.answer-row {
+    display: grid;
+    grid-template-columns: minmax(150px, .8fr) 1.2fr;
+    gap: 1rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid rgba(17, 24, 39, .12);
+}
+
+.answer-row:last-child {
+    border-bottom: 0;
+}
+
+.answer-row dt {
+    font-weight: 700;
+}
+
+.answer-row dd {
+    margin: 0;
+}
+
+.option-card h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 1.1rem;
+}
+
+.option-card p {
+    margin: .35rem 0 0;
+}
+
+.option-card {
+    padding-bottom: .85rem;
+    border-bottom: 1px solid rgba(17, 24, 39, .14);
+}
+
+.option-card:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.language-controls {
+    display: flex;
+    gap: .4rem;
+}
+
+.language-button {
+    border: 1px solid #111827;
+    border-radius: 6px;
+    padding: .35rem .7rem;
+    background: transparent;
+    color: #111827;
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+}
+
+.language-button[aria-pressed=true] {
+    background: #111827;
+    color: #fff;
+}
+
+.info-link {
+    display: inline-block;
+    margin-top: .55rem;
+    color: #111827;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.info-link:hover {
+    color: #217145;
+}
+
+.disclaimer {
+    margin: 0;
+    color: #111827;
+    font-size: .85rem;
+}
+
 /* Back Button Link styled like your other buttons */
 .reset-container {
     margin-top: 1rem;
@@ -104,4 +202,11 @@ html, body {
 .button:hover, #back-btn:hover {
     background-color: #1f2937;
     transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+    .answer-row {
+        grid-template-columns: 1fr;
+        gap: .25rem;
+    }
 }

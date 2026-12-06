@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Tim Reinisch, Nico Habig, Frederik van der Linde">
+        <title>STONKS - Anleihen</title>
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js" defer></script>
+    </head>
+    <body>
+        <div class="home">
+            <a href="../index.html" class="button" id="main-menu">Zurück zum Hauptmenü</a>
+        </div>
+
+        <header class="header">
+            <br><br>
+            <h1>STONKS</h1>
+            <p>Anleihen Infoscreen</p>
+        </header>
+
+        <div class="main-div">
+            <main class="container">
+                <section class="aneihen-infos">
+                    <h2>Anleihen</h2>
+                    <div class="language-switch" role="group" aria-label="Erklärungssprache wählen"><button type="button" class="language-button" data-language="factual" aria-pressed="true">Fachlich</button><button type="button" class="language-button" data-language="simple" aria-pressed="false">Einfach</button></div>
+                    <p class="info-explanation" data-language="factual">Eine Anleihe ist ein Wertpapier, mit dem sich zum Beispiel ein Staat oder ein Unternehmen Geld leiht. Die Bedingungen legen unter anderem Laufzeit, Zinszahlungen und Rückzahlung fest. Wird die Anleihe vor dem Laufzeitende verkauft, kann ihr Börsenpreis über oder unter dem Kaufpreis liegen. Außerdem hängt die Rückzahlung davon ab, ob der Herausgeber seine Verpflichtungen erfüllen kann.</p>
+                    <p class="info-explanation" data-language="simple" hidden>Mit einer Anleihe leihst du einem Staat oder einer Firma Geld. Dafür bekommst du nach den vereinbarten Regeln oft Zinsen und am Ende soll das Geld zurückgezahlt werden. Wenn du die Anleihe vorher verkaufst, kann sie weniger wert sein. Es besteht auch das Risiko, dass der Herausgeber nicht zurückzahlen kann.</p>
+                </section>
+            </main>
+
+            <div class="info-container">
+                <p>Infos über Anlagemöglichkeiten</p>
+                <a href="Tagesgeld.html" class="button" id="tagesgeld-btn">Tagesgeld</a> 
+                <a href="Festgeld.html" class="button" id="festgeld-btn">Festgeld</a> 
+                <button type="button" id="btn-lck">Anleihen</button>
+                <a href="Aktien.html" class="button" id="aktien-btn">Aktien</a>
+                <a href="ETFs.html" class="button" id="etf-btn">ETFs</a>
+                <a href="Kryptowerte.html" class="button" id="krypto-btn">Kryptowerte</a>
+            </div>
+        </div>
+        <script src="info.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Tim Reinisch, Nico Habig, Frederik van der Linde">
+        <title>STONKS - Festgeld</title>
+        <link rel="stylesheet" href="../style.css">
+        <script src="../script.js" defer></script>
+    </head>
+    <body>
+        <div class="home">
+            <a href="../index.html" class="button" id="main-menu">Zurück zum Hauptmenü</a>
+        </div>
+
+        <header class="header">
+            <br><br>
+            <h1>STONKS</h1>
+            <p>Festgeld Infoscreen</p>
+        </header>
+
+        <div class="main-div">
+            <main class="container">
+                <section class="festgeld-infos">
+                    <h2>Festgeld</h2>
+                    <div class="language-switch" role="group" aria-label="Erklärungssprache wählen"><button type="button" class="language-button" data-language="factual" aria-pressed="true">Fachlich</button><button type="button" class="language-button" data-language="simple" aria-pressed="false">Einfach</button></div>
+                    <p class="info-explanation" data-language="factual">Festgeld ist eine Bankeinlage mit einer vorher vereinbarten Laufzeit und einem festgelegten Zinssatz. Häufig steht der Zinsertrag dadurch für diese Zeit fest. Im Gegenzug ist das Guthaben normalerweise bis zum Ende der Laufzeit gebunden; ob eine vorzeitige Verfügung möglich ist, richtet sich nach dem Vertrag. Auch hier sind die Bedingungen des Anbieters und der Einlagensicherung zu beachten.</p>
+                    <p class="info-explanation" data-language="simple" hidden>Bei Festgeld vereinbarst du mit einer Bank, dass dein Geld für eine feste Zeit dort bleibt. Der Zinssatz steht meistens vorher fest. Du kommst während dieser Zeit oft nicht an das Geld, also solltest du nur Geld wählen, das du nicht bald brauchst.</p>
+                </section>
+            </main>
+
+            <div class="info-container">
+                <p>Infos über Anlagemöglichkeiten</p>
+                <a href="Tagesgeld.html" class="button" id="tagesgeld-btn">Tagesgeld</a> 
+                <button type="button" id="btn-lck">Festgeld</button>
+                <a href="Anleihen.html" class="button" id="anleihen-btn">Anleihen</a>
+                <a href="Aktien.html" class="button" id="aktien-btn">Aktien</a>
+                <a href="ETFs.html" class="button" id="etf-btn">ETFs</a>
+                <a href="Kryptowerte.html" class="button" id="krypto-btn">Kryptowerte</a>
+            </div>
+        </div>
+        <script src="info.js" defer></script>
+    </body>
+</html>
