@@ -169,5 +169,11 @@ getOptions().forEach((key) => {
             });
         });
         languageControls.append(button);
-    
+        });
+        const infoLink = document.createElement("a");
+    infoLink.href = `../info/${option.file}`;
+    infoLink.className = "info-link";
+    infoLink.textContent = `Mehr über ${option.title} erfahren →`;
+    card.append(title, languageControls, description, infoLink);
+    resultsCard.append(card);
 });
