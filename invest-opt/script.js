@@ -169,5 +169,5 @@ getOptions().forEach((key) => {
             });
         });
         languageControls.append(button);
-    });
+    
 });
