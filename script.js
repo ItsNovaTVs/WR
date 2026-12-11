@@ -35,7 +35,8 @@ const stepLabel = document.getElementById("step-label");
 const progressPercent = document.getElementById("progress-percent");
 const progressFill = document.getElementById("progress-fill");
 const progressTrack = document.querySelector(".progress-track");
-let currentStep = 0;
+const editQuestion = new URLSearchParams(window.location.search).get("edit");
+let currentStep = editQuestion ? Math.max(0, categories.indexOf(editQuestion)) : 0;
 
 function saveToLocalStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
@@ -152,7 +153,7 @@ const splashScreen = document.getElementById("splash-screen");
 const continueButton = document.getElementById("continue-btn");
 
 if (splashScreen && continueButton) {
-    const hasEntered = sessionStorage.getItem("enteredSite") === "true";
+    const hasEntered = sessionStorage.getItem("enteredSite") === "true" || Boolean(editQuestion);
 
     if (hasEntered) {
         splashScreen.classList.add("hidden");
